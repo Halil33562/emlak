@@ -6,14 +6,32 @@ export default async function AdminPage() {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect('/giris');
 
-  const { data: profil } = await supabase.from('profiles').select('rol').eq('id', user.id).single();
-  if (profil?.rol !== 'admin') redirect('/');
+const { data: profil } = await supabase
+  .from('profiles')
+  .select('rol')
+  .eq('id', user.id)
+  .single();
 
-  const { data: bekleyenIlanlar } = await supabase
-    .from('ilanlar')
-    .select('id, baslik, kullanici_id, created_at')
-    .eq('onaylandi', false)
-    .order('created_at', { ascending: true });
+const role = (profil as { rol: string } | null)?.rol;
+
+if (role !== 'admin') {
+  redirect('/');
+}
+
+type Ilan = {
+  id: string;
+  baslik: string;
+  kullanici_id: string;
+  created_at: string;
+};
+
+const { data: bekleyenIlanlar } = await supabase
+  .from('ilanlar')
+  .select('id, baslik, kullanici_id, created_at')
+  .eq('onaylandi', false)
+  .order('created_at', { ascending: true });
+
+const ilanlar = (bekleyenIlanlar ?? []) as Ilan[];
 
   return (
     <div>
@@ -23,7 +41,7 @@ export default async function AdminPage() {
       </h2>
 
       <div className="mt-3 space-y-2">
-        {bekleyenIlanlar?.map((ilan) => (
+        {ilanlar.map((ilan) => (
           <div key={ilan.id} className="flex items-center justify-between rounded-md border border-gray-card bg-gray-panel px-4 py-3">
             <span>{ilan.baslik}</span>
             {/* Onaylama/reddetme butonları için Server Action eklenecek:
