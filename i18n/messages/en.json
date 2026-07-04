@@ -1,0 +1,27 @@
+{
+  "nav": {
+    "home": "Home",
+    "listings": "Listings",
+    "post": "Post a Listing",
+    "login": "Login",
+    "register": "Register",
+    "panel": "My Panel"
+  },
+  "home": {
+    "heroTitle": "You're One Step Away From Your Dream Property",
+    "heroSubtitle": "Find the perfect match among thousands of sale and rental listings",
+    "searchPlaceholder": "Search city, district or neighborhood...",
+    "searchButton": "Search",
+    "featured": "Featured Listings",
+    "latest": "Latest Listings"
+  },
+  "listing": {
+    "sale": "For Sale",
+    "rent": "For Rent",
+    "price": "Price",
+    "area": "sqm",
+    "rooms": "Rooms",
+    "contact": "Contact",
+    "addFavorite": "Add to Favorites"
+  }
+}

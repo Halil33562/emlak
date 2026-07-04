@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-base text-white antialiased dark:bg-base dark:text-white;
+}
+
+.light body,
+html:not(.dark) body {
+  @apply bg-base-light text-gray-900;
+}
+
+::selection {
+  background-color: #c9a961;
+  color: #0a0a0a;
+}

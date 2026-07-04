@@ -1,0 +1,27 @@
+{
+  "nav": {
+    "home": "Ana Sayfa",
+    "listings": "İlanlar",
+    "post": "İlan Ver",
+    "login": "Giriş Yap",
+    "register": "Kayıt Ol",
+    "panel": "Panelim"
+  },
+  "home": {
+    "heroTitle": "Hayalinizdeki Mülke Bir Adım Uzaktasınız",
+    "heroSubtitle": "Satılık ve kiralık binlerce ilan arasından size en uygununu bulun",
+    "searchPlaceholder": "İl, ilçe veya mahalle ara...",
+    "searchButton": "Ara",
+    "featured": "Öne Çıkan İlanlar",
+    "latest": "Son Eklenen İlanlar"
+  },
+  "listing": {
+    "sale": "Satılık",
+    "rent": "Kiralık",
+    "price": "Fiyat",
+    "area": "m²",
+    "rooms": "Oda Sayısı",
+    "contact": "İletişime Geç",
+    "addFavorite": "Favorilere Ekle"
+  }
+}
